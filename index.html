@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Projeto Space</title>
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-CWttkclg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DtKEoCSp.css">
+</head>
+<body>
+<div id="game"></div>
+<div id="hud">
+  <div id="marks"></div>
+  <div id="ring" hidden><div id="stick"></div></div>
+  <div id="notice" hidden></div>
+  <div id="help">
+    <h1>Controles</h1><dl id="help-list"></dl>
+    <h1>Opções</h1>
+    <label>Volume <input type="range" id="o-volume" min="0" max="1" step="0.05"></label>
+    <label>Sensibilidade <input type="range" id="o-sens" min="0.5" max="1.5" step="0.05"></label>
+    <label>Modo fácil <input type="checkbox" id="o-easy"></label>
+    <label>Pouso manual <input type="checkbox" id="o-manual"></label>
+    <label>Inverter subir e descer <input type="checkbox" id="o-invert"></label>
+    <label>Mostrar FPS <input type="checkbox" id="o-fps"></label>
+    <div class="acts"><button type="button" id="o-restart">Recomeçar</button><button type="button" id="o-base">Ir para a base</button><button type="button" id="o-close">Fechar</button></div>
+    <p id="lan"></p>
+  </div>
+  <div id="free" hidden>Câmera livre</div>
+  <div class="panel" id="left">
+    <div id="mode"></div><div class="big" id="speed"></div><div class="bar"><div id="power"></div></div>
+  </div>
+  <div class="panel" id="right">
+    <div class="row"><span>Perto de</span><span id="near"></span></div>
+    <div class="row"><span>Altitude</span><span id="altitude"></span></div>
+    <div id="r-orbit" hidden>
+      <div class="row"><span>Órbita</span><span id="o-round"></span></div>
+      <div class="row"><span>Escape</span><span id="o-escape"></span></div>
+      <div class="row"><span>Rota</span><span id="o-path"></span></div>
+    </div>
+    <div class="row" id="r-heat" hidden><span>Plasma</span><span id="heat" class="bad"></span></div>
+    <div class="row"><span>Alvo</span><span id="target"></span></div>
+    <div class="row" id="r-gap"><span>Distância</span><span id="gap"></span></div>
+  </div>
+  <div class="panel" id="land" hidden>
+    <div id="level"><div id="l-dot"></div></div>
+    <div>
+      <div class="row"><span>Altura</span><span id="l-height"></span></div>
+      <div class="row"><span>Descida</span><span id="l-fall"></span></div>
+      <div class="row"><span>Desvio</span><span id="l-slide"></span></div>
+      <div class="row"><span>Chão</span><span id="l-ground"></span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
