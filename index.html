@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Projeto Space</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-CWttkclg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DtKEoCSp.css">
+  <script type="module" crossorigin src="./assets/index-CvzOCRhv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DDbBUw_c.css">
 </head>
 <body>
 <div id="game"></div>
@@ -22,11 +22,12 @@
     <label>Modo fácil <input type="checkbox" id="o-easy"></label>
     <label>Pouso manual <input type="checkbox" id="o-manual"></label>
     <label>Inverter subir e descer <input type="checkbox" id="o-invert"></label>
+    <label>Tela cheia ao clicar <input type="checkbox" id="o-full"></label>
     <label>Mostrar FPS <input type="checkbox" id="o-fps"></label>
-    <div class="acts"><button type="button" id="o-restart">Recomeçar</button><button type="button" id="o-base">Ir para a base</button><button type="button" id="o-close">Fechar</button></div>
+    <div class="acts"><button type="button" id="o-restart">Recomeçar</button><button type="button" id="o-base">Ir para a base</button><button type="button" id="o-station"></button><button type="button" id="o-close">Fechar</button></div>
     <p id="lan"></p>
   </div>
-  <div id="free" hidden>Câmera livre</div>
+  <div id="free" hidden>Câmera solta</div>
   <div class="panel" id="left">
     <div id="mode"></div><div class="big" id="speed"></div><div class="bar"><div id="power"></div></div>
   </div>
@@ -38,6 +39,8 @@
       <div class="row"><span>Escape</span><span id="o-escape"></span></div>
       <div class="row"><span>Rota</span><span id="o-path"></span></div>
     </div>
+    <div class="row" id="r-sun" hidden><span>Sol</span><span id="sun"></span></div>
+    <div class="row" id="r-use" hidden><span>Motores</span><span id="use"></span></div>
     <div class="row" id="r-heat" hidden><span>Plasma</span><span id="heat" class="bad"></span></div>
     <div class="row"><span>Alvo</span><span id="target"></span></div>
     <div class="row" id="r-gap"><span>Distância</span><span id="gap"></span></div>
@@ -45,12 +48,12 @@
   <div class="panel" id="land" hidden>
     <div id="level"><div id="l-dot"></div></div>
     <div>
-      <div class="row"><span>Altura</span><span id="l-height"></span></div>
-      <div class="row"><span>Descida</span><span id="l-fall"></span></div>
-      <div class="row"><span>Desvio</span><span id="l-slide"></span></div>
-      <div class="row"><span>Chão</span><span id="l-ground"></span></div>
+      <div class="row"><span id="l-a">Altura</span><span id="l-height"></span></div>
+      <div class="row"><span id="l-b">Descida</span><span id="l-fall"></span></div>
+      <div class="row"><span id="l-c">Desvio</span><span id="l-slide"></span></div>
+      <div class="row"><span id="l-d">Chão</span><span id="l-ground"></span></div>
     </div>
   </div>
-</div>
+</div>
 </body>
 </html>
