@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Projeto Space</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-CvzOCRhv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DDbBUw_c.css">
+  <script type="module" crossorigin src="./assets/index-sJUD6smx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BCYQJVr5.css">
 </head>
 <body>
 <div id="game"></div>
@@ -14,25 +14,46 @@
   <div id="marks"></div>
   <div id="ring" hidden><div id="stick"></div></div>
   <div id="notice" hidden></div>
-  <div id="help">
-    <h1>Controles</h1><dl id="help-list"></dl>
-    <h1>Opções</h1>
-    <label>Volume <input type="range" id="o-volume" min="0" max="1" step="0.05"></label>
-    <label>Sensibilidade <input type="range" id="o-sens" min="0.5" max="1.5" step="0.05"></label>
-    <label>Modo fácil <input type="checkbox" id="o-easy"></label>
-    <label>Pouso manual <input type="checkbox" id="o-manual"></label>
-    <label>Inverter subir e descer <input type="checkbox" id="o-invert"></label>
-    <label>Tela cheia ao clicar <input type="checkbox" id="o-full"></label>
-    <label>Mostrar FPS <input type="checkbox" id="o-fps"></label>
-    <div class="acts"><button type="button" id="o-restart">Recomeçar</button><button type="button" id="o-base">Ir para a base</button><button type="button" id="o-station"></button><button type="button" id="o-close">Fechar</button></div>
-    <p id="lan"></p>
+  <div id="help" hidden role="dialog" aria-label="Menu">
+    <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="keys">Controles</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" id="o-close" aria-label="Fechar">Fechar</button></div>
+    <section data-page="go">
+      <h2>Começar em</h2>
+      <div class="cards"><button type="button" id="o-restart"><b>Espaço</b><span>Recomeça do início</span></button><button type="button" id="o-base"><b>Base</b><span>No heliponto do astro mais perto</span></button><button type="button" id="o-station"><b></b><span>Pousada no hangar</span></button></div>
+      <h2>Naves</h2>
+      <div class="cards" id="crafts"></div>
+      <p>Para usar outra nave, pouse na Vésper, desça e chegue perto dela.</p>
+      <h2>Dois jogadores</h2>
+      <div id="room">
+        <div id="room-go"><button type="button" id="r-open">Abrir sala</button><input type="text" id="r-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Código" aria-label="Código da sala"><button type="button" id="r-join">Entrar</button></div>
+        <button type="button" id="r-leave" hidden>Sair da sala</button>
+        <span id="r-say" role="status"></span>
+      </div>
+      <p id="lan"></p>
+    </section>
+    <section data-page="keys" id="help-list"></section>
+    <section data-page="opts">
+      <h2>Voo</h2>
+      <label>Modo fácil <input type="checkbox" id="o-easy"></label>
+      <label>Pouso manual <input type="checkbox" id="o-manual"></label>
+      <label>Inverter subir e descer <input type="checkbox" id="o-invert"></label>
+      <label>Sensibilidade <input type="range" id="o-sens" min="0.5" max="1.5" step="0.05"></label>
+      <h2>Controle ou manche</h2>
+      <div class="row-pad"><span id="pad-name" role="status"></span><button type="button" id="pad-teach" hidden>Configurar</button><button type="button" id="pad-next" hidden>Pular</button></div>
+      <label>Folga do analógico <input type="range" id="o-dead" min="0.04" max="0.36" step="0.02"></label>
+      <h2>Som e tela</h2>
+      <label>Volume <input type="range" id="o-volume" min="0" max="1" step="0.05"></label>
+      <label>Tela cheia ao clicar <input type="checkbox" id="o-full"></label>
+      <label>Mostrar FPS <input type="checkbox" id="o-fps"></label>
+    </section>
   </div>
+  <button type="button" id="open-menu"><kbd id="menu-key">H</kbd>Menu</button>
+  <div id="goal" hidden><span id="target"></span><b id="gap"></b></div>
   <div id="free" hidden>Câmera solta</div>
   <div class="panel" id="left">
     <div id="mode"></div><div class="big" id="speed"></div><div class="bar"><div id="power"></div></div>
   </div>
   <div class="panel" id="right">
-    <div class="row"><span>Perto de</span><span id="near"></span></div>
+    <div id="near"></div>
     <div class="row"><span>Altitude</span><span id="altitude"></span></div>
     <div id="r-orbit" hidden>
       <div class="row"><span>Órbita</span><span id="o-round"></span></div>
@@ -42,9 +63,8 @@
     <div class="row" id="r-sun" hidden><span>Sol</span><span id="sun"></span></div>
     <div class="row" id="r-use" hidden><span>Motores</span><span id="use"></span></div>
     <div class="row" id="r-heat" hidden><span>Plasma</span><span id="heat" class="bad"></span></div>
-    <div class="row"><span>Alvo</span><span id="target"></span></div>
-    <div class="row" id="r-gap"><span>Distância</span><span id="gap"></span></div>
   </div>
+  <div id="bar" class="acts"></div>
   <div class="panel" id="land" hidden>
     <div id="level"><div id="l-dot"></div></div>
     <div>
