@@ -5,20 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Projeto Space</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-KXiMsTxg.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BCYQJVr5.css">
+  <script type="module" crossorigin src="./assets/index-Cwma9YeR.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CPejvbWE.css">
 </head>
 <body>
 <div id="game"></div>
 <div id="hud">
   <div id="marks"></div>
   <div id="ring" hidden><div id="stick"></div></div>
+  <div id="hurt"></div>
+  <div id="life" hidden><b>Vida</b><div class="bar"><div id="life-bar"></div></div></div>
+  <div id="aim" hidden></div>
   <div id="notice" hidden></div>
   <div id="help" hidden role="dialog" aria-label="Menu">
-    <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="keys">Controles</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" id="o-close" aria-label="Fechar">Fechar</button></div>
+    <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="ship">Minha nave</button><button type="button" role="tab" data-tab="keys">Controles</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" id="o-close" aria-label="Fechar">Fechar</button></div>
     <section data-page="go">
       <h2>Começar em</h2>
-      <div class="cards"><button type="button" id="o-restart"><b>Espaço</b><span>Recomeça do início</span></button><button type="button" id="o-base"><b>Base</b><span>No heliponto do astro mais perto</span></button><button type="button" id="o-station"><b></b><span>Pousada no hangar</span></button></div>
+      <div class="cards"><button type="button" id="o-foot"><b>A pé</b><span>No hangar, atrás da nave</span></button><button type="button" id="o-restart"><b>Espaço</b><span>Dentro da nave</span></button><button type="button" id="o-base"><b>Base</b><span>No heliponto do astro mais perto</span></button><button type="button" id="o-station"><b></b><span>Pousada no hangar</span></button></div>
       <h2>Naves</h2>
       <div class="cards" id="crafts"></div>
       <p>Para usar outra nave, pouse na Vésper, desça e chegue perto dela.</p>
@@ -30,11 +33,11 @@
       </div>
       <p id="lan"></p>
     </section>
+    <section data-page="ship"><h2 id="ship-name"></h2><p id="ship-why"></p><div id="slots"></div><h2>Minhas naves</h2><div class="cards" id="fleet"></div><p id="fleet-why" role="status"></p></section>
     <section data-page="keys" id="help-list"></section>
     <section data-page="opts">
       <h2>Voo</h2>
       <label>Modo fácil <input type="checkbox" id="o-easy"></label>
-      <label>Pouso manual <input type="checkbox" id="o-manual"></label>
       <label>Inverter subir e descer <input type="checkbox" id="o-invert"></label>
       <label>Sensibilidade <input type="range" id="o-sens" min="0.5" max="1.5" step="0.05"></label>
       <h2>Controle ou manche</h2>
@@ -66,6 +69,7 @@
     <div class="row" id="r-heat" hidden><span>Plasma</span><span id="heat" class="bad"></span></div>
   </div>
   <div id="bar" class="acts"></div>
+  <div id="tips" hidden></div>
   <div class="panel" id="land" hidden>
     <div id="level"><div id="l-dot"></div></div>
     <div>
