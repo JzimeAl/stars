@@ -5,11 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Projeto Space</title>
 <link rel="icon" href="data:,">
-  <script type="module" crossorigin src="./assets/index-DRSZ-ge9.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-JXrtYZI2.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Oxanium:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>body{background:#05070b}#start{z-index:50;box-sizing:border-box;color:#dcfaff;background:#05070b;flex-direction:column;justify-content:center;gap:26px;padding:24px max(24px,8vw);font:15px/1.4 Segoe UI,system-ui,sans-serif;display:flex;position:fixed;inset:0;overflow:auto}#start h1{letter-spacing:.2em;text-transform:uppercase;margin:0;font:600 clamp(28px,4vw,46px)/1.1 Oxanium,Bahnschrift,Segoe UI,sans-serif}#start-load{width:min(360px,80vw)}#start-load i{background:#8fecff29;height:3px;display:block;overflow:hidden}#start-bar{transform-origin:0;background:#8fecff;height:100%;transition:transform .25s linear;display:block;transform:scaleX(0)}#start-say{color:#8fb6c2;margin-top:10px;display:block}</style>
+  <script type="module" crossorigin src="./assets/index-C3tP9fXD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DDJG-QFR.css">
 </head>
-<body>
+<body class="starting">
 <div id="game"></div>
+<div id="start">
+  <h1>Projeto Space</h1>
+  <div id="start-load"><i><b id="start-bar"></b></i><span id="start-say" role="status">Carregando</span></div>
+  <nav id="start-list" hidden aria-label="Menu inicial">
+    <button type="button" data-go="segue"><b>Continuar</b><span>De onde você parou</span></button>
+    <button type="button" data-go="pe"><b>A pé no hangar</b><span>Começa do lado da sua nave</span></button>
+    <button type="button" data-go="espaco"><b>No espaço</b><span>Já dentro da nave</span></button>
+    <button type="button" data-page="duo"><b>Dois jogadores</b><span>Abrir sala ou entrar com o código</span></button>
+    <button type="button" data-page="opts"><b>Opções</b><span>Gráficos, som e controles do voo</span></button>
+    <button type="button" data-page="keys"><b>Controles</b><span>As teclas e os botões</span></button>
+    <button type="button" data-go="sons" hidden><b>Avaliar os sons</b><span>Roteiro: do chão ao espaço, com notas</span></button>
+  </nav>
+</div>
 <div id="hud">
   <div id="marks"></div>
   <div id="ring" hidden><div id="stick"></div></div>
@@ -18,14 +34,13 @@
   <div id="aim" hidden></div>
   <div id="notice" hidden></div>
   <div id="help" hidden role="dialog" aria-label="Menu">
-    <div id="tabs" role="tablist"><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="ship">Minha nave</button><button type="button" role="tab" data-tab="keys">Controles</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" id="o-close" aria-label="Fechar">Fechar</button></div>
-    <section data-page="go">
-      <h2>Começar em</h2>
+    <h1>Projeto Space</h1>
+    <div id="tabs" role="tablist" aria-orientation="vertical"><button type="button" id="o-close">Continuar</button><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="ship">Naves e carga</button><button type="button" role="tab" data-tab="who">Personagem</button><button type="button" role="tab" data-tab="duo">Dois jogadores</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" role="tab" data-tab="keys">Controles</button></div>
+    <section data-page="go"><h2>Ir para</h2>
       <div class="cards"><button type="button" id="o-foot"><b>A pé</b><span>No hangar, atrás da nave</span></button><button type="button" id="o-restart"><b>Espaço</b><span>Dentro da nave</span></button><button type="button" id="o-base"><b>Base</b><span>No heliponto do astro mais perto</span></button><button type="button" id="o-station"><b></b><span>Pousada no hangar</span></button></div>
-      <h2>Naves</h2>
-      <div class="cards" id="crafts"></div>
-      <p>Para usar outra nave, pouse na Vésper, desça e chegue perto dela.</p>
-      <h2>Dois jogadores</h2>
+    </section>
+    <section data-page="who"><h2>Personagem</h2><div class="cards" id="looks"></div></section>
+    <section data-page="duo"><h2>Dois jogadores</h2>
       <div id="room">
         <div id="room-go"><button type="button" id="r-open">Abrir sala</button><input type="text" id="r-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Código" aria-label="Código da sala"><button type="button" id="r-join">Entrar</button></div>
         <button type="button" id="r-leave" hidden>Sair da sala</button>
@@ -33,9 +48,13 @@
       </div>
       <p id="lan"></p>
     </section>
-    <section data-page="ship"><h2 id="ship-name"></h2><p id="ship-why"></p><div id="slots"></div><h2>Minhas naves e veículos</h2><div class="cards" id="fleet"></div><p id="fleet-why" role="status"></p></section>
-    <section data-page="keys" id="help-list"></section>
+    <section data-page="ship"><h2 id="ship-name"></h2><p id="ship-why"></p><div id="slots"></div><h2>Minhas naves e veículos</h2><div class="cards" id="fleet"></div><p id="fleet-why" role="status"></p><h2>Todas as naves</h2><div class="cards" id="crafts"></div><p>Para usar outra nave, pouse na Vésper, desça e chegue perto dela.</p></section>
+    <section data-page="keys" id="help-list" tabindex="-1"></section>
     <section data-page="opts">
+      <h2>Tela</h2>
+      <div class="cards" id="o-hud"><button type="button" data-hud="limpo"><b>HUD limpo</b><span>Informações nos lados, meio livre</span></button><button type="button" data-hud="tradicional"><b>HUD tradicional</b><span>Informações no meio, em volta da mira</span></button></div>
+      <div class="cards" id="o-flat"><button type="button" data-flat="nao"><b>Tela curva</b><span>Como a viseira de um capacete</span></button><button type="button" data-flat="sim"><b>Tela plana</b><span>Tudo reto, modo Daniel</span></button></div>
+      <label>Cor da tela <select id="o-tone"></select></label>
       <h2>Voo</h2>
       <label>Modo fácil <input type="checkbox" id="o-easy"></label>
       <label>Inverter subir e descer <input type="checkbox" id="o-invert"></label>
@@ -46,8 +65,14 @@
       <h2>Som e tela</h2>
       <label>Volume <input type="range" id="o-volume" min="0" max="1" step="0.05"></label>
       <label>Tela cheia ao clicar <input type="checkbox" id="o-full"></label>
-      <label>Visual detalhado (mais pesado) <input type="checkbox" id="o-fine"></label>
       <label>Mostrar FPS <input type="checkbox" id="o-fps"></label>
+      <h2>Gráficos</h2>
+      <label>Qualidade <select id="o-quality"><option value="baixo">Baixo</option><option value="medio">Médio</option><option value="alto">Alto</option><option value="maximo">Máximo</option><option value="" hidden>Personalizado</option></select></label>
+      <label>Metal, brilho e chão detalhado <input type="checkbox" id="o-fine"></label>
+      <label>Sombras <select id="o-shadow"><option value="0">Desligadas</option><option value="1">Simples</option><option value="2">Nítidas</option><option value="3">Máximas</option></select></label>
+      <label>Mato <select id="o-grass"><option value="0">Sem mato</option><option value="1">Pouco</option><option value="2">Normal</option><option value="3">Cheio</option></select></label>
+      <label>Nuvens <select id="o-clouds"><option value="0">Sem nuvens</option><option value="1">Simples</option><option value="2">Normais</option><option value="3">Máximas</option></select></label>
+      <label>Nitidez <select id="o-sharp"><option value="0">Baixa</option><option value="1">Média</option><option value="2">Alta</option><option value="3">Máxima</option></select></label>
     </section>
   </div>
   <button type="button" id="open-menu"><kbd id="menu-key">H</kbd>Menu</button>
@@ -79,6 +104,6 @@
       <div class="row"><span id="l-d">Chão</span><span id="l-ground"></span></div>
     </div>
   </div>
-</div>
+</div>
 </body>
 </html>
