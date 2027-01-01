@@ -8,8 +8,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Oxanium:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
 <style>body{background:#05070b}#start{z-index:50;box-sizing:border-box;color:#dcfaff;background:#05070b;flex-direction:column;justify-content:center;gap:26px;padding:24px max(24px,8vw);font:15px/1.4 Segoe UI,system-ui,sans-serif;display:flex;position:fixed;inset:0;overflow:auto}#start h1{letter-spacing:.2em;text-transform:uppercase;margin:0;font:600 clamp(28px,4vw,46px)/1.1 Oxanium,Bahnschrift,Segoe UI,sans-serif}#start-load{width:min(360px,80vw)}#start-load i{background:#8fecff29;height:3px;display:block;overflow:hidden}#start-bar{transform-origin:0;background:#8fecff;height:100%;transition:transform .25s linear;display:block;transform:scaleX(0)}#start-say{color:#8fb6c2;margin-top:10px;display:block}</style>
-  <script type="module" crossorigin src="./assets/index-DaWPtMe_.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BBLsUMGI.css">
+  <script type="module" crossorigin src="./assets/index-DDTA-Yyd.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DXdknL7V.css">
 </head>
 <body class="starting">
 <div id="game"></div>
@@ -20,7 +20,7 @@
     <button type="button" data-go="segue"><b>Continuar</b><span>De onde você parou</span></button>
     <button type="button" data-go="pe"><b>A pé no hangar</b><span>Começa do lado da sua nave</span></button>
     <button type="button" data-go="espaco"><b>No espaço</b><span>Já dentro da nave</span></button>
-    <button type="button" data-page="duo"><b>Dois jogadores</b><span>Abrir sala ou entrar com o código</span></button>
+    <button type="button" data-page="duo"><b>Até 4 jogadores</b><span>Abrir sala ou entrar com o código</span></button>
     <button type="button" data-page="opts"><b>Opções</b><span>Gráficos, som e controles do voo</span></button>
     <button type="button" data-page="keys"><b>Controles</b><span>As teclas e os botões</span></button>
     <button type="button" data-go="sons" hidden><b>Avaliar os sons</b><span>Roteiro: do chão ao espaço, com notas</span></button>
@@ -31,6 +31,7 @@
   <div id="ring" hidden><div id="stick"></div></div>
   <div id="hurt"></div>
   <div id="glare"></div>
+  <div id="armor" hidden><div><b>Escudo</b><div class="bar"><div id="shield-bar"></div></div></div><div><b>Casco</b><div class="bar"><div id="hull-bar"></div></div></div></div>
   <div id="life" hidden><b>Vida</b><div class="bar"><div id="life-bar"></div></div></div>
   <div id="aim" hidden></div>
   <div id="notice" hidden></div>
@@ -41,10 +42,11 @@
       <div class="cards"><button type="button" id="o-foot"><b>A pé</b><span>No hangar, atrás da nave</span></button><button type="button" id="o-restart"><b>Espaço</b><span>Dentro da nave</span></button><button type="button" id="o-base"><b>Base</b><span>No heliponto do astro mais perto</span></button><button type="button" id="o-station"><b></b><span>Pousada no hangar</span></button></div>
     </section>
     <section data-page="who"><h2>Personagem</h2><div class="cards" id="looks"></div></section>
-    <section data-page="duo"><h2>Dois jogadores</h2>
+    <section data-page="duo"><h2>Até 4 jogadores</h2>
       <div id="room">
         <div id="room-go"><button type="button" id="r-open">Abrir sala</button><input type="text" id="r-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="Código" aria-label="Código da sala"><button type="button" id="r-join">Entrar</button></div>
         <button type="button" id="r-leave" hidden>Sair da sala</button>
+        <button type="button" id="r-fire" aria-pressed="false"></button>
         <span id="r-say" role="status"></span>
       </div>
       <p id="lan"></p>
@@ -55,6 +57,7 @@
       <h2>Tela</h2>
       <div class="cards" id="o-hud"><button type="button" data-hud="limpo"><b>HUD limpo</b><span>Informações nos lados, meio livre</span></button><button type="button" data-hud="tradicional"><b>HUD tradicional</b><span>Informações no meio, em volta da mira</span></button></div>
       <div class="cards" id="o-flat"><button type="button" data-flat="nao"><b>Tela curva</b><span>Como a viseira de um capacete</span></button><button type="button" data-flat="sim"><b>Tela plana</b><span>Tudo reto, modo Daniel</span></button></div>
+      <label class="pc">Desligar a HUD (tecla O) <input type="checkbox" id="o-bare"></label>
       <label>Cor da tela <select id="o-tone"></select></label>
       <h2>Voo</h2>
       <label>Modo fácil <input type="checkbox" id="o-easy"></label>
