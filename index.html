@@ -7,14 +7,18 @@
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600&family=Oxanium:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
-<style>body{background:#05070b}#start{z-index:50;box-sizing:border-box;color:#dcfaff;background:#05070b;flex-direction:column;justify-content:center;gap:26px;padding:24px max(24px,8vw);font:15px/1.4 Segoe UI,system-ui,sans-serif;display:flex;position:fixed;inset:0;overflow:auto}#start h1{letter-spacing:.2em;text-transform:uppercase;margin:0;font:600 clamp(28px,4vw,46px)/1.1 Oxanium,Bahnschrift,Segoe UI,sans-serif}#start-load{width:min(360px,80vw)}#start-load i{background:#8fecff29;height:3px;display:block;overflow:hidden}#start-bar{transform-origin:0;background:#8fecff;height:100%;transition:transform .25s linear;display:block;transform:scaleX(0)}#start-say{color:#8fb6c2;margin-top:10px;display:block}</style>
-  <script type="module" crossorigin src="./assets/index-DDTA-Yyd.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DXdknL7V.css">
+<style>body{background:#05070b}#start{--c-line:#8fecff;--c-letter:#dcfaff;--c-light:#00a5dc;z-index:50;box-sizing:border-box;background:radial-gradient(ellipse at 22% 50%, color-mix(in srgb, var(--c-light) 16%, #05070b), #05070b 62%);color:var(--c-letter);flex-direction:column;justify-content:center;gap:26px;padding:24px max(24px,8vw);font:15px/1.4 Chakra Petch,Bahnschrift,Segoe UI,system-ui,sans-serif;display:flex;position:fixed;inset:0;overflow:auto}#start h1{letter-spacing:.28em;text-transform:uppercase;text-shadow:0 0 6px var(--c-light), 0 0 26px var(--c-light);margin:0;font:600 clamp(44px,7vw,92px)/1 Oxanium,Bahnschrift,Segoe UI,sans-serif}#start-load{width:min(460px,80vw)}#start-load i{background:color-mix(in srgb, var(--c-line) 18%, transparent);height:3px;display:block;position:relative;overflow:hidden}#start-bar{background:var(--c-line);transform-origin:0;height:100%;transition:transform .25s linear;display:block;transform:scaleX(0)}#start-load i:after{content:"";background:linear-gradient(90deg, transparent, var(--c-letter), transparent);will-change:transform;width:34%;animation:1.3s linear infinite start-run;position:absolute;inset:0}@keyframes start-run{0%{transform:translate(-100%)}to{transform:translate(395%)}}#start-say{color:var(--c-line);letter-spacing:.3em;text-transform:uppercase;text-shadow:0 0 10px var(--c-light);margin-top:14px;font-size:16px;font-weight:500;display:block}@media (prefers-reduced-motion:reduce){#start-load i:after{animation-duration:4s}}</style>
+  <script type="module" crossorigin src="./assets/index-CpUrn2z1.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cbhjy_-n.css">
 </head>
 <body class="starting">
 <div id="game"></div>
 <div id="start">
-  <h1>Projeto Space</h1>
+  <h1>Space</h1>
+  <script>
+/* A última cor escolhida, antes de o jogo chegar (as mesmas de src/ui/glass.ts). */
+try { const c = { azul: ['#8db8ff', '#e3edff', '#1f62ff'], verde: ['#9dffb4', '#e4ffe9', '#00b83c'], branco: ['#e8f0f4', '#ffffff', '#5f8597'], laranja: ['#ffbe6e', '#ffeacb', '#ff6a00'] }[JSON.parse(localStorage.getItem('space_opcoes')).tone]; if (c) ['line', 'letter', 'light'].forEach((k, i) => document.getElementById('start').style.setProperty('--c-' + k, c[i])) } catch {}
+</script>
   <div id="start-load"><i><b id="start-bar"></b></i><span id="start-say" role="status">Carregando</span></div>
   <nav id="start-list" hidden aria-label="Menu inicial">
     <button type="button" data-go="segue"><b>Continuar</b><span>De onde você parou</span></button>
@@ -32,15 +36,17 @@
   <div id="hurt"></div>
   <div id="glare"></div>
   <div id="armor" hidden><div><b>Escudo</b><div class="bar"><div id="shield-bar"></div></div></div><div><b>Casco</b><div class="bar"><div id="hull-bar"></div></div></div></div>
+  <div id="job" hidden></div>
   <div id="life" hidden><b>Vida</b><div class="bar"><div id="life-bar"></div></div></div>
   <div id="aim" hidden></div>
   <div id="notice" hidden></div>
   <div id="help" hidden role="dialog" aria-label="Menu">
-    <h1>Projeto Space</h1>
-    <div id="tabs" role="tablist" aria-orientation="vertical"><button type="button" id="o-close">Continuar</button><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="ship">Naves e carga</button><button type="button" role="tab" data-tab="who">Personagem</button><button type="button" role="tab" data-tab="duo">Dois jogadores</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" role="tab" data-tab="keys">Controles</button></div>
+    <h1>Space <small id="paused" hidden>em pausa</small></h1>
+    <div id="tabs" role="tablist" aria-orientation="vertical"><button type="button" id="o-close">Continuar</button><button type="button" role="tab" data-tab="go">Ir para</button><button type="button" role="tab" data-tab="jobs">Missões</button><button type="button" role="tab" data-tab="ship">Naves e carga</button><button type="button" role="tab" data-tab="who">Personagem</button><button type="button" role="tab" data-tab="duo">Dois jogadores</button><button type="button" role="tab" data-tab="opts">Opções</button><button type="button" role="tab" data-tab="keys">Controles</button></div>
     <section data-page="go"><h2>Ir para</h2>
       <div class="cards"><button type="button" id="o-foot"><b>A pé</b><span>No hangar, atrás da nave</span></button><button type="button" id="o-restart"><b>Espaço</b><span>Dentro da nave</span></button><button type="button" id="o-base"><b>Base</b><span>No heliponto do astro mais perto</span></button><button type="button" id="o-station"><b></b><span>Pousada no hangar</span></button></div>
     </section>
+    <section data-page="jobs"><h2>Missões</h2><p id="jobs-why" role="status"></p><p id="credits"></p><div class="cards" id="jobs"></div></section>
     <section data-page="who"><h2>Personagem</h2><div class="cards" id="looks"></div></section>
     <section data-page="duo"><h2>Até 4 jogadores</h2>
       <div id="room">
@@ -76,10 +82,10 @@
       <label>Sombras <select id="o-shadow"><option value="0">Desligadas</option><option value="1">Simples</option><option value="2">Nítidas</option><option value="3">Máximas</option></select></label>
       <label>Mato <select id="o-grass"><option value="0">Sem mato</option><option value="1">Pouco</option><option value="2">Normal</option><option value="3">Cheio</option></select></label>
       <label>Nuvens <select id="o-clouds"><option value="0">Sem nuvens</option><option value="1">Simples</option><option value="2">Normais</option><option value="3">Máximas</option></select></label>
-      <label>Nitidez <select id="o-sharp"><option value="0">Baixa</option><option value="1">Média</option><option value="2">Alta</option><option value="3">Máxima</option></select></label>
+      <label>Nitidez <select id="o-sharp"><option value="0">Leve</option><option value="1">Média</option><option value="2">Alta</option><option value="3">Tela cheia</option></select></label>
     </section>
   </div>
-  <button type="button" id="open-menu"><kbd id="menu-key">H</kbd>Menu</button>
+  <button type="button" id="open-menu"><kbd id="menu-key">Esc</kbd>Menu</button>
   <div id="goal" hidden><span id="target"></span><b id="gap"></b></div>
   <div id="free" hidden>Câmera solta</div>
   <div class="panel" id="left">
@@ -108,6 +114,6 @@
       <div class="row"><span id="l-d">Chão</span><span id="l-ground"></span></div>
     </div>
   </div>
-</div>
+</div>
 </body>
 </html>
